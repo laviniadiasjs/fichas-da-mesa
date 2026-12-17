@@ -296,7 +296,7 @@ width:380px;height:560px;position:relative;background:var(--f);border-radius:16p
 
 <dialog id="dlg"><h3 id="dT"></h3><div id="dB"></div><div class="row" style="justify-content:flex-end;margin-top:14px" id="dA"></div></dialog>
 
-<script src="config.js"></script>
+<script src="config.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -467,6 +467,11 @@ function reorder(){order=Object.keys(cards).sort((a,b)=>(cards[a].cr||0)-(cards[
 function homeLater(){clearTimeout(homeTimer);homeTimer=setTimeout(()=>{if(!document.body.classList.contains('open'))renderHome();else pendingHome=true},50)}
 let pendingHome=false;
 
+async function syncToken(){
+  const u=fb&&fb.auth().currentUser;if(!u)return;
+  try{await u.reload();const t=await u.getIdTokenResult();if(u.emailVerified&&!t.claims.email_verified)await u.getIdToken(true)}catch(e){}
+}
+let failed=null;
 async function persist(){
   if(fb&&!user){sync('Entre como mestre para salvar');return}
   if(!canEdit(ed)){sync('Só o mestre pode editar');return}
@@ -475,8 +480,17 @@ async function persist(){
   if(!ed)ed='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const data={...draft,cr:draft.cr||Date.now(),upd:Date.now()};if(fb){data.owner=(ed&&cards[ed]?.owner)||user.uid;data.ownerName=(ed&&cards[ed]?.ownerName)||user.displayName||'';}draft.cr=data.cr;
   cards[ed]=data;reorder();plist();pendingHome=true;
-  try{if(db){await db.collection('cards').doc(ed).set(data);sync('Salvo para o grupo')}else{saveLocal();sync('Salvo neste navegador')}}
-  catch(e){sync('Não consegui salvar — tente de novo');saveLocal()}
+  try{
+    if(db){
+      await syncToken();
+      try{await db.collection('cards').doc(ed).set(data)}
+      catch(e){if(e?.code!=='permission-denied')throw e;await fb.auth().currentUser.getIdToken(true);await db.collection('cards').doc(ed).set(data)}
+      failed=null;$('mnote').textContent='';sync('Salvo para o grupo');
+    }else{saveLocal();sync('Salvo neste navegador')}
+  }catch(e){
+    failed=ed;sync('Não salvou');
+    $('mnote').textContent=e?.code==='permission-denied'?'O servidor recusou a gravação. Clique em Sair, entre de novo e tente outra vez.':'Não consegui salvar ('+(e?.code||'erro')+'). Confira a internet e mude qualquer campo para tentar de novo.';
+  }
   saving=false;if(pend){pend=false;persist()}
 }
 
@@ -513,7 +527,7 @@ function authUI(){
   a.innerHTML=`<span>Entrou como <strong>${esc(user.displayName||user.email)}</strong>${isMestre()?' (mestre)':' — esta conta não é do mestre'}</span><button class="btn" type="button" id="logout">Sair</button>`;
 }
 function lockMsg(){return !user?'Para criar ou editar fichas, entre com a conta do mestre.':'Só o mestre pode criar e editar fichas. Você entrou como '+(user.email||user.displayName)+'.'}
-const ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'Não existe conta com esse e-mail. Use “Criar conta”.','auth/email-already-in-use':'Já existe conta com esse e-mail. Use “Entrar”.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/invalid-email':'Esse e-mail não parece válido.','auth/too-many-requests':'Muitas tentativas. Espere um pouco e tente de novo.','auth/network-request-failed':'Sem conexão. Tente de novo.'};
+const ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'Não existe conta com esse e-mail.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/invalid-email':'Esse e-mail não parece válido.','auth/too-many-requests':'Muitas tentativas. Espere um pouco e tente de novo.','auth/network-request-failed':'Sem conexão. Tente de novo.'};
 const errMsg=x=>ERR[x?.code]||('Não deu certo: '+(x?.message||'tente de novo'));
 function after(then){
   user=fb.auth().currentUser;authUI();
@@ -529,15 +543,13 @@ function login(then){
   <label style="margin-top:8px">Senha<input id="lg-pass" type="password" autocomplete="current-password" minlength="6" required></label>
   <p class="hint" id="lg-msg" role="status" style="min-height:1.4em"></p>
   <div class="row" style="justify-content:space-between"><button class="btn" type="button" data-reset>Esqueci a senha</button>
-  <div class="row"><button class="btn" type="button" data-new>Criar conta</button><button class="btn main" type="submit">Entrar</button></div></div>`;
+  <button class="btn main" type="submit">Entrar</button></div>`;
   const msg=t=>f.querySelector('#lg-msg').textContent=t;
   const em=()=>f.querySelector('#lg-email').value.trim(),pw=()=>f.querySelector('#lg-pass').value;
   const done=()=>{$('dlg').close();after(then)};
   f.querySelector('[data-g]').onclick=async()=>{try{await fb.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());done()}catch(x){if(!/popup-closed|cancelled/.test(x?.code||''))msg(errMsg(x))}};
   f.onsubmit=async e=>{e.preventDefault();if(!em()||!pw()){msg('Preencha e-mail e senha.');return}msg('Entrando…');
     try{await fb.auth().signInWithEmailAndPassword(em(),pw());await fb.auth().currentUser.reload();await fb.auth().currentUser.getIdToken(true);done()}catch(x){msg(errMsg(x))}};
-  f.querySelector('[data-new]').onclick=async()=>{if(!em()||!pw()){msg('Preencha e-mail e uma senha (mínimo 6 caracteres).');return}msg('Criando conta…');
-    try{const c=await fb.auth().createUserWithEmailAndPassword(em(),pw());await c.user.sendEmailVerification();msg('');done()}catch(x){msg(errMsg(x))}};
   f.querySelector('[data-reset]').onclick=async()=>{if(!em()){msg('Digite seu e-mail acima primeiro.');return}
     try{await fb.auth().sendPasswordResetEmail(em());msg('Enviamos um link para trocar a senha.')}catch(x){msg(errMsg(x))}};
   ask('Entrar como mestre',f,[['Cancelar']]);
@@ -662,14 +674,14 @@ try{
 authUI();
 if(db){
   sync('Carregando…');
-  fb.auth().onAuthStateChanged(u=>{user=u;plist()});
+  fb.auth().onAuthStateChanged(async u=>{user=u;if(u)await syncToken();user=fb.auth().currentUser;plist()});
   const to=setTimeout(()=>sync('Demorando pra carregar…'),10000);
   db.collection('cards').onSnapshot(s=>{
     clearTimeout(to);
     if(s.metadata?.fromCache&&!s.docs.length)return;
     const next={};s.docs.forEach(d=>next[d.id]=d.data());
     const curHome=shown()[home]?.id;
-    if(ed&&timer&&draft)next[ed]={...draft};
+    if(ed&&draft&&(timer||failed===ed))next[ed]={...draft};
     cards=next;reorder();
     if(ed&&!cards[ed]&&!saving){ed=null;draft=null}
     else if(ed&&!timer&&!saving&&!document.activeElement?.id?.startsWith('f-')){draft={...BLANK,...cards[ed]};fill();prev()}
