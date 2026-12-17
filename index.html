@@ -67,6 +67,9 @@ html{scroll-padding-top:76px}
 .head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:18px}
 .head h2{margin:0;font:400 clamp(40px,6vw,64px)/1 "Pirata One",serif}
 .head p{margin:6px 0 0;font:700 19px/1.3 "Alegreya SC",serif;color:var(--acc)}
+.head .who{display:flex;gap:18px;align-items:center;min-width:0}
+.por{width:clamp(72px,10vw,104px);aspect-ratio:1;border-radius:50%;overflow:hidden;flex:none;border:3px solid var(--acc);background:var(--panel);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.por img{width:100%;height:100%;object-fit:cover;display:block}
 .head .meta{color:var(--soft);font-size:16px;margin-top:4px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 16px "Alegreya Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -96,6 +99,73 @@ html{scroll-padding-top:76px}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease calc(var(--i,0)*90ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*90ms)}
 .rv.vis{opacity:1;transform:none}
 #note{font-size:14px;color:var(--soft);min-height:1.4em;margin:8px 0 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin:24px 0 0;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;background:none;color:var(--soft);font:700 17px "Alegreya SC",serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+.pane{padding-top:24px}
+@media(prefers-reduced-motion:no-preference){.pane{animation:paneIn .45s cubic-bezier(.2,.8,.2,1)}@keyframes paneIn{from{opacity:0;transform:translateY(14px)}}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.abil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:1000px){.abil{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 6px 8px;text-align:center}
+.ab i{display:block;font:700 14px "Alegreya SC",serif;font-style:normal;color:var(--soft)}
+.ab b{display:block;font:800 30px/1.1 "Alegreya SC",serif;color:var(--acc)}
+.ab span{display:block;font-weight:700}
+.ab small{display:block;font-size:13px;color:var(--soft);margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
+.ab small.on{color:var(--ink);font-weight:700}
+.figs.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.figs.f4,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig small{display:block;font-size:14px;color:var(--soft)}
+.skills{list-style:none;margin:0;padding:0;columns:2 220px;column-gap:24px}
+.skills li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.skills .pd{width:12px;height:12px;border-radius:50%;border:2px solid var(--soft);flex:none}
+.skills .pd.p1{background:var(--acc);border-color:var(--acc)}
+.skills .pd.p2{background:var(--acc);border-color:var(--acc);border-radius:2px;transform:rotate(45deg)}
+.skills .nm{flex:1}
+.skills .at{font-size:13px;color:var(--soft);font-variant:small-caps}
+.skills b{min-width:2.4em;text-align:right}
+.pips{display:inline-flex;gap:5px;vertical-align:middle}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc)}
+.pips i.on{background:var(--acc)}
+table.t{width:100%;border-collapse:collapse}
+.t th,.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.t th{font:700 14px "Alegreya SC",serif;color:var(--soft)}
+.coins{display:flex;flex-wrap:wrap;gap:8px}
+.coins span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-weight:700}
+.coins em{font-style:normal;color:var(--soft);font-weight:500;margin-left:4px}
+.lvl h4{margin:14px 0 6px;font:700 16px "Alegreya SC",serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lvl ul{margin:0;padding-left:20px}
+.lvl li.np{color:var(--soft)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kv div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kv span{display:block;font-size:13px;color:var(--soft)}
+.kv b{font-weight:700}
+/* editor tabs + lists */
+.etabs{display:flex;gap:4px;overflow-x:auto;margin:8px 0 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.etabs button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--soft);font:700 15px "Alegreya SC",serif;cursor:pointer;border-bottom:3px solid transparent}
+.etabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+.ep[hidden]{display:none}
+.lr{display:grid;gap:6px;align-items:end;margin-bottom:6px}
+.lr.a{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.6fr) 44px}
+.lr.i{grid-template-columns:minmax(0,3fr) minmax(0,1fr) 44px}
+.lr.m{grid-template-columns:minmax(0,3fr) minmax(0,1.2fr) auto 44px}
+.lr .x{width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--acc);border-radius:8px;cursor:pointer;font-size:20px}
+.lr label.ck{flex-direction:row;align-items:center;gap:6px;min-height:44px}
+.ck input{width:20px;min-height:20px;accent-color:var(--acc)}
+.svs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.svs label,.lab-ck{flex-direction:row;align-items:center;gap:8px;min-height:44px;color:var(--ink)}
+.svs input,.lab-ck input{width:20px;min-height:20px;accent-color:var(--acc)}
+.pks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+@media(max-width:520px){.pks{grid-template-columns:minmax(0,1fr)}}
+.sls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sls>div{border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.sls>div>b{font:700 14px "Alegreya SC",serif}
+.sls .g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#pv .ph{cursor:pointer}
+#pv .ph.has{cursor:grab}
+.addph{position:absolute;left:50%;top:44%;translate:-50% -50%;z-index:3;background:var(--f);color:var(--p);border:2px solid var(--g);border-radius:24px;padding:8px 16px;font:700 15px "Alegreya Sans",sans-serif;pointer-events:none;white-space:nowrap}
 #emptyBox{margin-top:24px;background:var(--panel);border:1px dashed var(--acc);border-radius:16px;padding:18px 20px}
 #emptyBox p{margin:0 0 10px}
 
@@ -244,40 +314,88 @@ width:380px;height:560px;position:relative;background:var(--f);border-radius:16p
         <button class="btn" id="verHome" type="button">Ver na home</button>
       </div>
       <form id="ed" autocomplete="off" onsubmit="return false">
-        <fieldset><legend>Personagem</legend><div class="g">
-          <label>Nome do personagem<input id="f-nome" maxlength="40"></label>
-          <label>Jogador<input id="f-jog" maxlength="30"></label>
-          <label>Raça<input id="f-raca" list="racas" maxlength="30"></label>
-          <label>Classe<input id="f-classe" list="classes" maxlength="30"></label>
-          <label>Nível<input id="f-nivel" type="number" min="1" max="20" inputmode="numeric"></label>
-          <label>PV máximo<input id="f-pv" type="number" min="0" max="999" inputmode="numeric"></label>
-        </div></fieldset>
-        <fieldset><legend>Armadura</legend><div class="g">
-          <label>Armadura e escudo<input id="f-arm" list="armas" maxlength="40"></label>
-          <label>Classe de Armadura (CA)<input id="f-ca" type="number" min="0" max="40" inputmode="numeric"></label>
-        </div></fieldset>
-        <fieldset><legend>Atributos</legend><div class="st" id="fStats"></div></fieldset>
-        <fieldset><legend>Foto</legend>
-          <div class="row"><span class="btn file">Escolher imagem<input id="f-foto" type="file" accept="image/*"></span><button class="btn" id="tirarFoto" type="button">Remover foto</button></div>
-          <div class="g" style="margin-top:10px"><label>Zoom<input id="f-zoom" type="range" min="100" max="300" step="1"></label></div>
-          <p class="hint">Arraste a foto na carta acima para enquadrar.</p>
-        </fieldset>
-        <fieldset><legend>Moldura</legend><div class="sw" id="temas"></div></fieldset>
-        <fieldset><legend>Mais detalhes</legend><div class="g">
-          <label>Antecedente<input id="f-ant" maxlength="40" placeholder="Soldado, Acólito…"></label>
-          <label>Alinhamento<input id="f-ali" list="alis" maxlength="30"></label>
-          <label>Deslocamento<input id="f-desl" maxlength="20" placeholder="9 m"></label>
-          <label>Iniciativa<input id="f-ini" maxlength="6" placeholder="automático"></label>
+        <div class="etabs" role="tablist" id="etabs">
+          <button type="button" role="tab" data-et="carta" aria-selected="true">Carta</button>
+          <button type="button" role="tab" data-et="prin" aria-selected="false">Principal</button>
+          <button type="button" role="tab" data-et="inv" aria-selected="false">Inventário</button>
+          <button type="button" role="tab" data-et="mag" aria-selected="false">Magias</button>
+          <button type="button" role="tab" data-et="car" aria-selected="false">Características</button>
+          <button type="button" role="tab" data-et="bio" aria-selected="false">Biografia</button>
         </div>
-        <div class="g" style="margin-top:10px">
-          <label>Perícias (separe por vírgula)<input id="f-per" maxlength="200" placeholder="Atletismo, Intimidação"></label>
-          <label>Idiomas (separe por vírgula)<input id="f-idi" maxlength="200" placeholder="Comum, Élfico"></label>
+        <div class="ep" data-ep="carta">
+          <fieldset><legend>Foto</legend>
+            <div class="row"><span class="btn main file">Escolher foto<input id="f-foto" type="file" accept="image/*"></span><button class="btn" id="tirarFoto" type="button">Remover foto</button></div>
+            <div class="g" style="margin-top:10px"><label>Zoom<input id="f-zoom" type="range" min="100" max="300" step="1"></label></div>
+            <p class="hint">Clique no retrato da carta acima, solte uma imagem nele ou cole com Ctrl+V. Depois arraste a foto para enquadrar.</p>
+          </fieldset>
+          <fieldset><legend>Personagem</legend><div class="g">
+            <label>Nome do personagem<input id="f-nome" maxlength="40"></label>
+            <label>Jogador<input id="f-jog" maxlength="30"></label>
+            <label>Raça<input id="f-raca" list="racas" maxlength="30"></label>
+            <label>Classe<input id="f-classe" list="classes" maxlength="30"></label>
+            <label>Subclasse<input id="f-sub" maxlength="40" placeholder="Domínio da Vida…"></label>
+            <label>Nível<input id="f-nivel" type="number" min="1" max="20" inputmode="numeric"></label>
+          </div></fieldset>
+          <fieldset><legend>Armadura e vida</legend><div class="g">
+            <label>Armadura e escudo<input id="f-arm" list="armas" maxlength="40"></label>
+            <label>Classe de Armadura (CA)<input id="f-ca" type="number" min="0" max="40" inputmode="numeric"></label>
+            <label>PV máximo<input id="f-pv" type="number" min="0" max="999" inputmode="numeric"></label>
+          </div></fieldset>
+          <fieldset><legend>Atributos</legend><div class="st" id="fStats"></div></fieldset>
+          <fieldset><legend>Moldura</legend><div class="sw" id="temas"></div></fieldset>
         </div>
-        <div class="g" style="margin-top:10px;grid-template-columns:minmax(0,1fr)">
-          <label>Ataques e equipamento<textarea id="f-equip" maxlength="1500"></textarea></label>
-          <label>Traços, talentos e magias<textarea id="f-tracos" maxlength="1500"></textarea></label>
-          <label>História<textarea id="f-hist" maxlength="3000" rows="5"></textarea></label>
-        </div></fieldset>
+        <div class="ep" data-ep="prin" hidden>
+          <fieldset><legend>Combate</legend><div class="g">
+            <label>PV atual<input id="f-pva" type="number" min="0" max="999" inputmode="numeric" placeholder="igual ao máximo"></label>
+            <label>PV temporário<input id="f-pvt" type="number" min="0" max="999" inputmode="numeric"></label>
+            <label>Dados de vida<input id="f-dv" maxlength="20" placeholder="3d8"></label>
+            <label>Deslocamento<input id="f-desl" maxlength="20" placeholder="9 m"></label>
+            <label>Iniciativa<input id="f-ini" maxlength="6" placeholder="automático"></label>
+            <label>XP<input id="f-xp" type="number" min="0" inputmode="numeric"></label>
+            <label>Testes contra a morte: sucessos<input id="f-dsS" type="number" min="0" max="3" inputmode="numeric"></label>
+            <label>Testes contra a morte: falhas<input id="f-dsF" type="number" min="0" max="3" inputmode="numeric"></label>
+          </div>
+          <label class="lab-ck" style="margin-top:6px"><input id="f-insp" type="checkbox"> Inspiração</label></fieldset>
+          <fieldset><legend>Salvaguardas com proficiência</legend><div class="svs" id="fSv"></div></fieldset>
+          <fieldset><legend>Perícias</legend><div class="pks" id="fPk"></div></fieldset>
+        </div>
+        <div class="ep" data-ep="inv" hidden>
+          <fieldset><legend>Ataques</legend><div id="l-atq"></div><button class="btn" type="button" data-add="atq">+ Ataque</button></fieldset>
+          <fieldset><legend>Itens</legend><div id="l-itens"></div><button class="btn" type="button" data-add="itens">+ Item</button></fieldset>
+          <fieldset><legend>Moedas</legend><div class="mo" id="fMo"></div></fieldset>
+          <fieldset><legend>Anotações</legend><textarea id="f-equip" maxlength="1500" aria-label="Anotações do inventário"></textarea></fieldset>
+        </div>
+        <div class="ep" data-ep="mag" hidden>
+          <fieldset><legend>Conjuração</legend><div class="g">
+            <label>Habilidade de conjuração<select id="f-conj"><option value="">Não conjura</option><option value="int">Inteligência</option><option value="sab">Sabedoria</option><option value="car">Carisma</option></select></label>
+          </div></fieldset>
+          <fieldset><legend>Espaços de magia</legend><div class="sls" id="fSl"></div></fieldset>
+          <fieldset><legend>Magias e truques</legend><div id="l-mg"></div><button class="btn" type="button" data-add="mg">+ Magia</button></fieldset>
+        </div>
+        <div class="ep" data-ep="car" hidden>
+          <div class="g" style="grid-template-columns:minmax(0,1fr)">
+            <label>Características de classe e raça<textarea id="f-tracos" maxlength="2500" rows="5"></textarea></label>
+            <label>Talentos<textarea id="f-tal" maxlength="1500"></textarea></label>
+            <label>Proficiências (armas, armaduras, ferramentas)<textarea id="f-profs" maxlength="800"></textarea></label>
+            <label>Idiomas (separe por vírgula)<input id="f-idi" maxlength="200" placeholder="Comum, Élfico"></label>
+            <label>Sentidos<input id="f-sent" maxlength="120" placeholder="Visão no escuro 18 m"></label>
+            <label>Resistências, imunidades e vulnerabilidades<input id="f-res" maxlength="200"></label>
+          </div>
+        </div>
+        <div class="ep" data-ep="bio" hidden>
+          <div class="g">
+            <label>Antecedente<input id="f-ant" maxlength="40" placeholder="Soldado, Acólito…"></label>
+            <label>Alinhamento<input id="f-ali" list="alis" maxlength="30"></label>
+          </div>
+          <div class="g" style="grid-template-columns:minmax(0,1fr);margin-top:10px">
+            <label>Traços de personalidade<textarea id="f-pers" maxlength="800"></textarea></label>
+            <label>Ideais<textarea id="f-ide" maxlength="600"></textarea></label>
+            <label>Vínculos<textarea id="f-vin" maxlength="600"></textarea></label>
+            <label>Defeitos<textarea id="f-def" maxlength="600"></textarea></label>
+            <label>Aparência<textarea id="f-apar" maxlength="800"></textarea></label>
+            <label>História<textarea id="f-hist" maxlength="4000" rows="6"></textarea></label>
+          </div>
+        </div>
       </form>
       <div class="row" style="justify-content:space-between">
         <div class="row"><button class="btn main" id="baixar" type="button">Baixar PNG</button><button class="btn" id="copiar" type="button">Copiar imagem</button></div>
@@ -306,11 +424,37 @@ width:380px;height:560px;position:relative;background:var(--f);border-radius:16p
 const $=i=>document.getElementById(i);
 const ATR=[['for','FOR','Força'],['des','DES','Destreza'],['con','CON','Constituição'],['int','INT','Inteligência'],['sab','SAB','Sabedoria'],['car','CAR','Carisma']];
 const TEMAS={vinho:['#5a1621','#3a0f17','#e4b07a','Vinho'],floresta:['#1f3a2b','#132a1f','#d8c27a','Floresta'],noite:['#1b2142','#11152e','#b8c2f0','Noite'],arcano:['#3a2150','#241334','#f0b8d8','Arcano'],ferro:['#2f3134','#1c1d1f','#d9d2c3','Ferro'],deserto:['#8a4a1c','#5a2e0f','#fbe2a8','Deserto']};
-const EX={nome:'Brenna Pedraluz',jog:'',raca:'Anã',classe:'Clériga',nivel:3,pv:27,arm:'Cota de malha + escudo',ca:18,for:14,des:8,con:16,int:10,sab:17,car:12,tema:'vinho',foto:'',zoom:100,px:0,py:0,
-  ant:'Acólita',ali:'Leal e Bom',desl:'7,5 m',ini:'',per:'Intuição, Religião, Medicina',idi:'Comum, Anão',equip:'Martelo de guerra +4 (1d8+2)\nEscudo com o símbolo da forja\nKit de curandeiro',tracos:'Visão no escuro\nResiliência anã\nMagias: Curar Ferimentos, Palavra Curativa, Arma Espiritual',hist:'Cresceu nos salões de pedra de uma forja-templo e saiu pelo mundo para recuperar uma relíquia roubada da sua ordem.'};
-const BLANK={nome:'Novo personagem',jog:'',raca:'',classe:'',nivel:1,pv:10,arm:'',ca:10,for:10,des:10,con:10,int:10,sab:10,car:10,tema:'vinho',foto:'',zoom:100,px:0,py:0,ant:'',ali:'',desl:'9 m',ini:'',per:'',idi:'',equip:'',tracos:'',hist:''};
-const NUMS=['nivel','pv','ca','zoom',...ATR.map(a=>a[0])];
-const TXT=['nome','jog','raca','classe','arm','ant','ali','desl','ini','per','idi','equip','tracos','hist'];
+const PER=[['acro','Acrobacia','des'],['ades','Adestrar Animais','sab'],['arca','Arcanismo','int'],['atle','Atletismo','for'],['atua','Atuação','car'],['enga','Enganação','car'],['furt','Furtividade','des'],['hist','História','int'],['inti','Intimidação','car'],['intu','Intuição','sab'],['inve','Investigação','int'],['medi','Medicina','sab'],['natu','Natureza','int'],['perc','Percepção','sab'],['pers','Persuasão','car'],['pres','Prestidigitação','des'],['reli','Religião','int'],['sobr','Sobrevivência','sab']];
+const MOE=[['pl','PL','platina'],['po','PO','ouro'],['pe','PE','electro'],['pp','PP','prata'],['pc','PC','cobre']];
+const BLANK={nome:'Novo personagem',jog:'',raca:'',classe:'',sub:'',nivel:1,pv:10,arm:'',ca:10,for:10,des:10,con:10,int:10,sab:10,car:10,tema:'vinho',foto:'',zoom:100,px:0,py:0,
+  ant:'',ali:'',desl:'9 m',ini:'',per:'',idi:'',equip:'',tracos:'',hist:'',
+  pva:'',pvt:'',dv:'',xp:'',insp:false,dsS:0,dsF:0,sv:[],pk:{},profs:'',sent:'',res:'',tal:'',
+  mo:{pl:0,po:0,pe:0,pp:0,pc:0},atq:[],itens:[],conj:'',sl:[0,0,0,0,0,0,0,0,0],su:[0,0,0,0,0,0,0,0,0],mg:[],pers:'',ide:'',vin:'',def:'',apar:''};
+const EX={...BLANK,nome:'Brenna Pedraluz',raca:'Anã da Montanha',classe:'Clériga',sub:'Domínio da Forja',nivel:3,pv:27,pva:22,pvt:0,dv:'3d8',arm:'Cota de malha + escudo',ca:18,
+  for:14,des:8,con:16,int:10,sab:17,car:12,ant:'Acólita',ali:'Leal e Boa',desl:'7,5 m',xp:1200,insp:true,
+  sv:['sab','car'],pk:{intu:1,reli:1,medi:1,hist:2},idi:'Comum, Anão',sent:'Visão no escuro 18 m',res:'Veneno',
+  profs:'Todas as armaduras e escudos; armas simples e marciais; ferramentas de ferreiro',
+  tracos:'Resiliência anã: vantagem contra veneno.\nBênção da Forja: toca uma arma ou armadura e ela recebe +1.\nCanalizar Divindade (1/descanso): Expulsar Mortos-Vivos.',
+  tal:'',equip:'Um martelo pequeno com o nome da mãe gravado.',
+  atq:[{n:'Martelo de guerra',b:'+4',d:'1d8+2 concussão'},{n:'Besta leve',b:'+1',d:'1d8−1 perfuração'}],
+  itens:[{n:'Escudo com o símbolo da forja',q:1},{n:'Kit de curandeiro',q:1},{n:'Rações (dias)',q:5},{n:'Corda de cânhamo (15 m)',q:1}],
+  mo:{pl:0,po:15,pe:0,pp:8,pc:23},conj:'sab',sl:[4,2,0,0,0,0,0,0,0],su:[1,0,0,0,0,0,0,0,0],
+  mg:[{n:'Luz',lv:0,p:true},{n:'Taumaturgia',lv:0,p:true},{n:'Orientação',lv:0,p:true},{n:'Curar Ferimentos',lv:1,p:true},{n:'Palavra Curativa',lv:1,p:true},{n:'Identificar',lv:1,p:true},{n:'Arma Espiritual',lv:2,p:true},{n:'Aquecer Metal',lv:2,p:true}],
+  pers:'Fala com as ferramentas como se fossem gente.',ide:'Tradição: o que foi bem feito merece durar.',vin:'A relíquia roubada da sua ordem.',def:'Não confia em quem nunca trabalhou com as mãos.',
+  apar:'Tranças ruivas presas com anéis de cobre, mãos cheias de calos.',hist:'Cresceu nos salões de pedra de uma forja-templo e saiu pelo mundo para recuperar uma relíquia roubada da sua ordem.'};
+const NUMS=['nivel','pv','ca','zoom','pva','pvt','xp','dsS','dsF',...ATR.map(a=>a[0])];
+const TXT=['nome','jog','raca','classe','sub','arm','ant','ali','desl','ini','idi','equip','tracos','hist','dv','profs','sent','res','tal','conj','pers','ide','vin','def','apar'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const norm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+function N(d){
+  const x={...clone(BLANK),...clone(d||{})};
+  if(!x.pk||typeof x.pk!=='object')x.pk={};
+  if(d&&!d.pk&&d.per)list(d.per).forEach(p=>{const k=PER.find(q=>norm(q[1])===norm(p));if(k)x.pk[k[0]]=1});
+  for(const k of['sv','atq','itens','mg'])if(!Array.isArray(x[k]))x[k]=[];
+  for(const k of['sl','su']){if(!Array.isArray(x[k]))x[k]=[];while(x[k].length<9)x[k].push(0)}
+  x.mo={...BLANK.mo,...(x.mo||{})};
+  return x;
+}
 const KEY='fichas-jogadores-v1';
 const SIL='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="70" r="42"/><path d="M20 200c4-58 38-86 80-86s76 28 80 86z"/></svg>';
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
@@ -418,42 +562,91 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
 
 /* ---------- info ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
-function renderInfo({id,d}){
+let tab='prin';
+const TABS=[['prin','Principal'],['inv','Inventário'],['mag','Magias'],['car','Características'],['bio','Biografia']];
+const NV=['Truques','1º círculo','2º círculo','3º círculo','4º círculo','5º círculo','6º círculo','7º círculo','8º círculo','9º círculo'];
+const none='<p class="none">Nada anotado ainda.</p>';
+const txt=v=>v?`<p>${esc(v)}</p>`:none;
+function pane(d){
+  const P=prof(d),pk=d.pk||{},sv=d.sv||[];
+  const sk=k=>{const s=PER.find(x=>x[0]===k);return m(d[s[2]])+P*(+pk[k]||0)};
+  if(tab==='prin'){
+    const ini=d.ini!==''&&d.ini!=null?d.ini:sg(m(d.des));
+    const pas=10+sk('perc');
+    const pva=d.pva===''||d.pva==null?d.pv:d.pva;
+    const dots=(n,c)=>`<span class="pips" aria-label="${n} de 3">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+    return `<div class="abil rv">${ATR.map(([k,l,n])=>`<div class="ab" title="${n}"><i>${n}</i><b>${mod(d[k])}</b><span>${esc(d[k])}</span><small class="${sv.includes(k)?'on':''}">Salvaguarda ${sg(m(d[k])+(sv.includes(k)?P:0))}</small></div>`).join('')}</div>
+    <div class="two" style="margin-top:24px">
+      <div class="rv" style="--i:1"><h3>Combate</h3><div class="figs">
+        <div class="fig"><b>${esc(d.ca)}</b><span>Classe de Armadura</span></div>
+        <div class="fig"><b>${esc(pva)}<small style="display:inline;font-size:18px">/${esc(d.pv)}</small></b><span>Pontos de vida${+d.pvt?` · +${esc(d.pvt)} temp.`:''}</span></div>
+        <div class="fig"><b>${esc(ini)}</b><span>Iniciativa</span></div>
+        <div class="fig"><b>${esc(d.desl||'—')}</b><span>Deslocamento</span></div>
+        <div class="fig"><b>+${P}</b><span>Proficiência</span></div>
+        <div class="fig"><b>${pas}</b><span>Percepção passiva</span></div>
+        <div class="fig"><b>${esc(d.dv||'—')}</b><span>Dados de vida</span></div>
+        <div class="fig"><b>${d.insp?'Sim':'Não'}</b><span>Inspiração</span></div>
+        <div class="fig"><b style="font-size:20px">${esc(d.xp||0)}</b><span>XP</span></div>
+      </div>
+      <p style="margin:14px 0 0;color:var(--soft)">Armadura: <strong style="color:var(--ink)">${esc(d.arm||'—')}</strong></p>
+      <p style="margin:8px 0 0;color:var(--soft)">Testes contra a morte: sucessos ${dots(+d.dsS||0)} falhas ${dots(+d.dsF||0)}</p></div>
+      <div class="rv" style="--i:2"><h3>Perícias</h3><ul class="skills">${PER.map(([k,n,a])=>`<li><span class="pd p${+pk[k]||0}" title="${['Sem proficiência','Proficiente','Especialista'][+pk[k]||0]}"></span><span class="nm">${n}</span><span class="at">${a}</span><b>${sg(sk(k))}</b></li>`).join('')}</ul></div>
+    </div>`;
+  }
+  if(tab==='inv'){
+    const coins=MOE.filter(([k])=>+d.mo[k]).map(([k,l,n])=>`<span title="${n}">${esc(d.mo[k])}<em>${l}</em></span>`).join('');
+    return `<div class="two">
+      <div class="rv"><h3>Ataques</h3>${d.atq.length?`<div class="scroll"><table class="t"><thead><tr><th>Nome</th><th>Acerto</th><th>Dano</th></tr></thead><tbody>${d.atq.map(a=>`<tr><td>${esc(a.n)}</td><td>${esc(a.b)}</td><td>${esc(a.d)}</td></tr>`).join('')}</tbody></table></div>`:none}
+      <h3 style="margin-top:24px">Moedas</h3>${coins?`<div class="coins">${coins}</div>`:'<p class="none">Sem moedas.</p>'}</div>
+      <div class="rv" style="--i:1"><h3>Itens</h3>${d.itens.length?`<table class="t"><tbody>${d.itens.map(t=>`<tr><td style="width:3em;color:var(--soft)">${esc(t.q||1)}×</td><td>${esc(t.n)}</td></tr>`).join('')}</tbody></table>`:none}
+      ${d.equip?`<h3 style="margin-top:24px">Anotações</h3><p style="white-space:pre-line;margin:0">${esc(d.equip)}</p>`:''}</div>
+    </div>`;
+  }
+  if(tab==='mag'){
+    if(!d.conj&&!d.mg.length)return `<div class="rv">${'<p class="none">Este personagem não usa magias.</p>'}</div>`;
+    const cm=d.conj?m(d[d.conj]):0;
+    const head=d.conj?`<div class="figs f4 rv"><div class="fig"><b>${esc(ATR.find(a=>a[0]===d.conj)[1])}</b><span>Habilidade</span></div><div class="fig"><b>${8+P+cm}</b><span>CD de resistência</span></div><div class="fig"><b>${sg(P+cm)}</b><span>Ataque mágico</span></div><div class="fig"><b>${d.mg.filter(x=>x.p&&+x.lv>0).length}</b><span>Magias preparadas</span></div></div>`:'';
+    const lv=[...Array(10).keys()].filter(l=>d.mg.some(x=>+x.lv===l)||(l>0&&+d.sl[l-1]));
+    return head+`<div class="lvl rv" style="--i:1;margin-top:16px">${lv.map(l=>`<h4>${NV[l]}${l>0&&+d.sl[l-1]?`<span class="pips" aria-label="${(+d.sl[l-1])-(+d.su[l-1]||0)} de ${+d.sl[l-1]} espaços livres">${Array.from({length:+d.sl[l-1]},(_,i)=>`<i class="${i<(+d.sl[l-1])-(+d.su[l-1]||0)?'on':''}"></i>`).join('')}</span>`:''}</h4><ul>${d.mg.filter(x=>+x.lv===l).map(x=>`<li class="${l>0&&!x.p?'np':''}">${esc(x.n)}${l>0&&!x.p?' (não preparada)':''}</li>`).join('')||'<li class="np">Nenhuma anotada</li>'}</ul>`).join('')}</div>`;
+  }
+  if(tab==='car'){
+    const idi=list(d.idi);
+    return `<div class="kv rv"><div><span>Sentidos</span><b>${esc(d.sent||'—')}</b></div><div><span>Resistências</span><b>${esc(d.res||'—')}</b></div><div><span>Idiomas</span><b>${esc(idi.join(', ')||'—')}</b></div></div>
+    <div class="blocks" style="margin-top:0">
+      <div class="blk rv wide" style="--i:1"><h3>Características de classe e raça</h3>${txt(d.tracos)}</div>
+      <div class="blk rv" style="--i:2"><h3>Talentos</h3>${txt(d.tal)}</div>
+      <div class="blk rv" style="--i:3"><h3>Proficiências</h3>${txt(d.profs)}</div>
+    </div>`;
+  }
+  return `<div class="kv rv"><div><span>Antecedente</span><b>${esc(d.ant||'—')}</b></div><div><span>Alinhamento</span><b>${esc(d.ali||'—')}</b></div><div><span>Jogador</span><b>${esc(d.jog||'—')}</b></div></div>
+  <div class="blocks" style="margin-top:0">
+    <div class="blk rv" style="--i:1"><h3>Traços de personalidade</h3>${txt(d.pers)}</div>
+    <div class="blk rv" style="--i:2"><h3>Ideais</h3>${txt(d.ide)}</div>
+    <div class="blk rv" style="--i:3"><h3>Vínculos</h3>${txt(d.vin)}</div>
+    <div class="blk rv" style="--i:4"><h3>Defeitos</h3>${txt(d.def)}</div>
+    <div class="blk rv wide" style="--i:5"><h3>Aparência</h3>${txt(d.apar)}</div>
+    <div class="blk rv wide" style="--i:6"><h3>História</h3>${txt(d.hist)}</div>
+  </div>`;
+}
+let infoCur=null;
+function renderInfo(c){
+  infoCur=c;const {id}=c,d=N(c.d);
   const box=$('infoIn');box.dataset.id=id;
-  const ini=d.ini!==''&&d.ini!=null?d.ini:sg(m(d.des));
-  const per=list(d.per),idi=list(d.idi);
-  const pas=10+m(d.sab)+(per.some(p=>/percep/i.test(p))?prof(d):0);
-  const blk=(t,v,i,chips)=>`<div class="blk rv" style="--i:${i}"><h3>${t}</h3>${chips?(v.length?`<div class="chips">${v.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'<p class="none">Nada anotado ainda.</p>'):(v?`<p>${esc(v)}</p>`:'<p class="none">Nada anotado ainda.</p>')}</div>`;
   box.innerHTML=`
   <div class="head rv">
-    <div><h2>${esc(d.nome||'Sem nome')}</h2><p>${esc([d.raca,d.classe,d.nivel?'nível '+d.nivel:''].filter(Boolean).join(' · '))}</p>
-    <div class="meta">${esc([d.jog?'Jogado por '+d.jog:'',d.ant,d.ali].filter(Boolean).join(' · '))}</div></div>
+    <div class="who">${okImg(d.foto)?`<div class="por"><img src="${d.foto}" alt="Retrato de ${esc(d.nome||'personagem')}"></div>`:''}<div><h2>${esc(d.nome||'Sem nome')}</h2><p>${esc([d.raca,[d.classe,d.sub].filter(Boolean).join(' — '),d.nivel?'nível '+d.nivel:''].filter(Boolean).join(' · '))}</p>
+    <div class="meta">${esc([d.jog?'Jogado por '+d.jog:'',d.ant,d.ali].filter(Boolean).join(' · '))}</div></div></div>
     <div class="acts">${id?`<button class="btn" type="button" data-edit="${esc(id)}">Editar</button><button class="btn main" type="button" data-png="${esc(id)}">Baixar PNG</button>`:'<button class="btn main" type="button" data-new>Criar a primeira ficha</button>'}</div>
   </div>
   ${id?'':`<div id="emptyBox"><p>Ainda não tem ninguém no grupo. Esta é uma ficha de exemplo para mostrar como fica.</p></div>`}
   <p id="note"></p>
-  <div class="grid">
-    <div class="rv" style="--i:1"><h3>Atributos</h3><div class="bars">${ATR.map(([k,,n],i)=>`<div class="bar" title="${n}"><i>${ATR[i][1]}</i><div class="tr"><div class="fl" style="--i:${i};--w:${Math.max(4,Math.min(100,(+d[k]||0)/20*100))}%"></div></div><b>${esc(d[k])}</b><em>${mod(d[k])}</em></div>`).join('')}</div></div>
-    <div class="rv" style="--i:2"><h3>Em combate</h3><div class="figs">
-      <div class="fig"><b>${esc(d.ca)}</b><span>Classe de Armadura</span></div>
-      <div class="fig"><b>${esc(d.pv)}</b><span>PV máximo</span></div>
-      <div class="fig"><b>${esc(ini)}</b><span>Iniciativa</span></div>
-      <div class="fig"><b>${esc(d.desl||'—')}</b><span>Deslocamento</span></div>
-      <div class="fig"><b>+${prof(d)}</b><span>Proficiência</span></div>
-      <div class="fig"><b>${pas}</b><span>Percepção passiva</span></div>
-    </div><p style="margin:12px 0 0;color:var(--soft)">Armadura: <strong style="color:var(--ink)">${esc(d.arm||'—')}</strong></p></div>
-  </div>
-  <div class="blocks">
-    ${blk('Perícias',per,0,true)}${blk('Idiomas',idi,1,true)}
-    ${blk('Ataques e equipamento',d.equip,2)}${blk('Traços, talentos e magias',d.tracos,3)}
-    <div class="blk rv wide" style="--i:4"><h3>História</h3>${d.hist?`<p>${esc(d.hist)}</p>`:'<p class="none">Nada anotado ainda.</p>'}</div>
-  </div>`;
+  <div class="tabs" role="tablist">${TABS.map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>
+  <div class="pane" role="tabpanel">${pane(d)}</div>`;
   box.querySelectorAll('.rv').forEach(el=>io.observe(el));
-  const bars=box.querySelector('.bars');
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){bars.querySelectorAll('.fl').forEach(f=>f.style.width=f.style.getPropertyValue('--w'));o.disconnect()}},{threshold:.2}).observe(bars);
 }
 $('infoIn').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){tab=b.dataset.tab;const d=N(infoCur.d);$('infoIn').querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tab));const p=$('infoIn').querySelector('.pane');p.innerHTML=pane(d);p.style.animation='none';void p.offsetWidth;p.style.animation='';p.querySelectorAll('.rv').forEach(el=>el.classList.add('vis'));return}
   if(b.dataset.edit){const id=b.dataset.edit;openMenu(id);if(fb&&!user)login(()=>edit(id))}
   else if(b.dataset.png)download(cards[b.dataset.png],$('note'));
   else if('new' in b.dataset){openMenu();newCard()}
@@ -496,6 +689,23 @@ async function persist(){
 
 /* ---------- menu / editor ---------- */
 $('fStats').innerHTML=ATR.map(([k,l])=>`<label>${l}<input id="f-${k}" type="number" min="1" max="30" inputmode="numeric"><small id="m-${k}"></small></label>`).join('');
+$('fSv').innerHTML=ATR.map(([k,,n])=>`<label><input type="checkbox" data-sv="${k}">${n}</label>`).join('');
+$('fPk').innerHTML=PER.map(([k,n,a])=>`<label>${n} <span style="font-variant:small-caps">(${a})</span><select data-pk="${k}"><option value="0">Sem proficiência</option><option value="1">Proficiente</option><option value="2">Especialista</option></select></label>`).join('');
+$('fMo').innerHTML=MOE.map(([k,l,n])=>`<label title="${n}">${l}<input type="number" min="0" inputmode="numeric" data-mo="${k}"></label>`).join('');
+$('fSl').innerHTML=[1,2,3,4,5,6,7,8,9].map(l=>`<div><b>${l}º círculo</b><div class="g2"><label>Total<input type="number" min="0" max="9" inputmode="numeric" data-sl="${l-1}"></label><label>Usados<input type="number" min="0" max="9" inputmode="numeric" data-su="${l-1}"></label></div></div>`).join('');
+$('etabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#etabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.ep').forEach(p=>p.hidden=p.dataset.ep!==b.dataset.et)};
+const LV=['Truque','1º','2º','3º','4º','5º','6º','7º','8º','9º'];
+function rows(){
+  $('l-atq').innerHTML=draft.atq.map((a,i)=>`<div class="lr a"><label>Nome<input data-l="atq" data-i="${i}" data-f="n" value="${esc(a.n)}" maxlength="40"></label><label>Acerto<input data-l="atq" data-i="${i}" data-f="b" value="${esc(a.b)}" maxlength="8" placeholder="+5"></label><label>Dano<input data-l="atq" data-i="${i}" data-f="d" value="${esc(a.d)}" maxlength="40" placeholder="1d8+3 cortante"></label><button type="button" class="x" data-del="atq" data-i="${i}" aria-label="Remover ataque">×</button></div>`).join('');
+  $('l-itens').innerHTML=draft.itens.map((t,i)=>`<div class="lr i"><label>Item<input data-l="itens" data-i="${i}" data-f="n" value="${esc(t.n)}" maxlength="60"></label><label>Qtd.<input type="number" min="0" inputmode="numeric" data-l="itens" data-i="${i}" data-f="q" value="${esc(t.q)}"></label><button type="button" class="x" data-del="itens" data-i="${i}" aria-label="Remover item">×</button></div>`).join('');
+  $('l-mg').innerHTML=draft.mg.map((x,i)=>`<div class="lr m"><label>Magia<input data-l="mg" data-i="${i}" data-f="n" value="${esc(x.n)}" maxlength="50"></label><label>Nível<select data-l="mg" data-i="${i}" data-f="lv">${LV.map((n,l)=>`<option value="${l}"${+x.lv===l?' selected':''}>${n}</option>`).join('')}</select></label><label class="ck"><input type="checkbox" data-l="mg" data-i="${i}" data-f="p"${x.p?' checked':''}>Preparada</label><button type="button" class="x" data-del="mg" data-i="${i}" aria-label="Remover magia">×</button></div>`).join('');
+}
+$('ed').addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'),x=e.target.closest('[data-del]');if(!a&&!x)return;
+  remember();lastPush=0;
+  if(a){draft[a.dataset.add].push(a.dataset.add==='atq'?{n:'',b:'',d:''}:a.dataset.add==='itens'?{n:'',q:1}:{n:'',lv:0,p:true});rows();changed();const ins=$('l-'+a.dataset.add).querySelectorAll('input');ins[ins.length-(a.dataset.add==='mg'?2:a.dataset.add==='atq'?3:2)]?.focus()}
+  else{draft[x.dataset.del].splice(+x.dataset.i,1);rows();changed()}
+});
 $('temas').innerHTML=Object.entries(TEMAS).map(([k,[c,,,n]])=>`<button type="button" data-t="${k}" style="background:${c}" aria-label="Moldura ${n}" title="${n}"></button>`).join('');
 function openMenu(id){
   document.body.classList.add('open');$('menu').setAttribute('aria-hidden','false');$('burger').setAttribute('aria-expanded','true');
@@ -562,47 +772,65 @@ $('auth').onclick=async e=>{
 $('plist').onclick=e=>{const b=e.target.closest('button');if(b)edit(b.dataset.id)};
 function edit(id){
   if(timer){clearTimeout(timer);persist()}
-  ed=id;draft={...BLANK,...cards[id]};hist=[];fill();prev();plist();$('mnote').textContent='';
+  ed=id;draft=N(cards[id]);hist=[];rows();fill();prev();plist();$('mnote').textContent='';
 }
 function newCard(){
   if(fb&&!isMestre()){if(!user)login(newCard);else after();return}
   if(timer){clearTimeout(timer);persist()}
-  ed=null;hist=[];draft={...BLANK,tema:draft?.tema||'vinho'};
+  ed=null;hist=[];draft={...clone(BLANK),tema:draft?.tema||'vinho'};rows();
   fill();prev();plist();persist();$('f-nome').focus();$('f-nome').select();
 }
 $('novo').onclick=newCard;
 function fill(){
   for(const k of[...TXT,...NUMS]){const e=$('f-'+k);if(e&&e!==document.activeElement)e.value=draft[k]??''}
   ATR.forEach(([k])=>$('m-'+k).textContent=mod(draft[k]));
+  const A=document.activeElement;
+  $('f-insp').checked=!!draft.insp;
+  document.querySelectorAll('[data-sv]').forEach(c=>c.checked=draft.sv.includes(c.dataset.sv));
+  document.querySelectorAll('[data-pk]').forEach(c=>{if(c!==A)c.value=String(+draft.pk[c.dataset.pk]||0)});
+  document.querySelectorAll('[data-mo]').forEach(c=>{if(c!==A)c.value=draft.mo[c.dataset.mo]||''});
+  document.querySelectorAll('[data-sl]').forEach(c=>{if(c!==A)c.value=draft.sl[+c.dataset.sl]||''});
+  document.querySelectorAll('[data-su]').forEach(c=>{if(c!==A)c.value=draft.su[+c.dataset.su]||''});
   document.querySelectorAll('#temas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(draft.tema||'vinho')));
   $('desfazer').disabled=!hist.length;
 }
 let rq=0;
-function prev(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{$('pv').innerHTML=`<div class="cw">${card(draft)}</div>`;placeAll($('pv'))})}
+function prev(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{$('pv').innerHTML=`<div class="cw">${card(draft)}</div>`;const ph=$('pv').querySelector('.ph');if(ph){if(okImg(draft.foto))ph.classList.add('has');else ph.insertAdjacentHTML('beforeend','<span class="addph">Adicionar foto</span>');ph.title=okImg(draft.foto)?'Arraste para enquadrar':'Clique para escolher uma foto'}placeAll($('pv'))})}
+$('pv').addEventListener('click',e=>{const ph=e.target.closest('.ph');if(ph&&!ph.classList.contains('has'))$('f-foto').click()});
+addEventListener('paste',e=>{if(!document.body.classList.contains('open')||$('edwrap').hidden)return;const f=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();loadFile(f)}});
 function remember(){const n=Date.now();if(n-lastPush>1200){hist.push(JSON.stringify(draft));if(hist.length>40)hist.shift()}lastPush=n}
 function changed(){
   fill();prev();sync('Salvando…');
   clearTimeout(timer);timer=setTimeout(persist,700);
 }
 $('ed').addEventListener('input',e=>{
-  const id=e.target.id;if(!id.startsWith('f-')||id==='f-foto')return;
+  const t=e.target,D=t.dataset,num=v=>{const n=parseInt(v,10);return isNaN(n)?0:n};
+  if(D.l){remember();const o=draft[D.l][+D.i];if(o){o[D.f]=t.type==='checkbox'?t.checked:(D.f==='q'||D.f==='lv'?num(t.value):t.value)}changed();return}
+  if(D.sv){remember();draft.sv=draft.sv.filter(k=>k!==D.sv);if(t.checked)draft.sv.push(D.sv);changed();return}
+  if(D.pk){remember();draft.pk[D.pk]=num(t.value);changed();return}
+  if(D.mo){remember();draft.mo[D.mo]=num(t.value);changed();return}
+  if(D.sl!=null){remember();draft.sl[+D.sl]=num(t.value);changed();return}
+  if(D.su!=null){remember();draft.su[+D.su]=num(t.value);changed();return}
+  if(t.id==='f-insp'){remember();draft.insp=t.checked;changed();return}
+  const id=t.id;if(!id.startsWith('f-')||id==='f-foto')return;
   remember();const k=id.slice(2),v=e.target.value;
   if(NUMS.includes(k)){draft[k]=v===''?'':parseInt(v,10);if(isNaN(draft[k]))draft[k]=''}else draft[k]=v;
   if(ATR.some(a=>a[0]===k)&&draft[k]==='')draft[k]=10;
   changed();
 });
 $('temas').onclick=e=>{const b=e.target.closest('button');if(!b)return;remember();lastPush=0;draft.tema=b.dataset.t;changed()};
-$('desfazer').onclick=()=>{if(!hist.length)return;draft=JSON.parse(hist.pop());lastPush=0;changed()};
+$('desfazer').onclick=()=>{if(!hist.length)return;draft=N(JSON.parse(hist.pop()));lastPush=0;rows();changed()};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&document.body.classList.contains('open')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){e.preventDefault();$('desfazer').click()}});
 
 function loadFile(f){
   if(!f||!/^image\//.test(f.type)){$('mnote').textContent='Esse arquivo não é uma imagem.';return}
   const url=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{
-    const M=700,s=Math.min(1,M/Math.max(im.width,im.height));
+    const M=900,s=Math.min(1,M/Math.max(im.width,im.height));
     const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
-    remember();lastPush=0;Object.assign(draft,{foto:c.toDataURL('image/jpeg',.82),zoom:100,px:0,py:0});changed();$('mnote').textContent='';
+    let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>650000&&q>.4){q-=.12;u=c.toDataURL('image/jpeg',q)}
+    remember();lastPush=0;Object.assign(draft,{foto:u,zoom:100,px:0,py:0});changed();$('mnote').textContent='';
   };
   im.onerror=()=>$('mnote').textContent='Não consegui abrir essa imagem.';
   im.src=url;
@@ -684,7 +912,7 @@ if(db){
     if(ed&&draft&&(timer||failed===ed))next[ed]={...draft};
     cards=next;reorder();
     if(ed&&!cards[ed]&&!saving){ed=null;draft=null}
-    else if(ed&&!timer&&!saving&&!document.activeElement?.id?.startsWith('f-')){draft={...BLANK,...cards[ed]};fill();prev()}
+    else if(ed&&!timer&&!saving&&!document.activeElement?.closest?.('#ed')){draft=N(cards[ed]);rows();fill();prev()}
     plist();
     const i=order.indexOf(curHome);if(i>=0)home=i;
     if(document.body.classList.contains('open'))pendingHome=true;else renderHome();
