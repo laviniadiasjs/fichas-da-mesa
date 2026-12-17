@@ -328,7 +328,7 @@ const mod=v=>sg(m(v));
 const sub=d=>[d.raca,d.classe].filter(Boolean).join(' · ');
 const prof=d=>2+Math.floor((Math.max(1,+d.nivel||1)-1)/4);
 const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
-const isMestre=()=>!!user&&MESTRES.includes(String(user.email||'').toLowerCase());
+const isMestre=()=>!!user&&user.emailVerified&&MESTRES.includes(String(user.email||'').toLowerCase());
 const canEdit=id=>!fb||isMestre();
 const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
 
@@ -512,11 +512,36 @@ function authUI(){
   if(!user){a.innerHTML='<span>Você está vendo como convidado. Só o mestre cria e edita fichas.</span><button class="btn" type="button" id="login">Entrar como mestre</button>';return}
   a.innerHTML=`<span>Entrou como <strong>${esc(user.displayName||user.email)}</strong>${isMestre()?' (mestre)':' — esta conta não é do mestre'}</span><button class="btn" type="button" id="logout">Sair</button>`;
 }
-function lockMsg(){return !user?'Para criar ou editar fichas, entre com a conta Google do mestre.':'Só o mestre pode criar e editar fichas. Você entrou como '+(user.email||user.displayName)+'.'}
-async function login(then){
-  try{await fb.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());user=fb.auth().currentUser;authUI();
-    if(isMestre())then&&then();else{$('lock').hidden=false;$('lock').textContent=lockMsg()}}
-  catch(x){if(!/popup-closed|cancelled/.test(x?.code||'')){$('lock').hidden=false;$('lock').textContent='Não deu para entrar: '+(x?.message||'tente de novo')}}
+function lockMsg(){return !user?'Para criar ou editar fichas, entre com a conta do mestre.':'Só o mestre pode criar e editar fichas. Você entrou como '+(user.email||user.displayName)+'.'}
+const ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'Não existe conta com esse e-mail. Use “Criar conta”.','auth/email-already-in-use':'Já existe conta com esse e-mail. Use “Entrar”.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/invalid-email':'Esse e-mail não parece válido.','auth/too-many-requests':'Muitas tentativas. Espere um pouco e tente de novo.','auth/network-request-failed':'Sem conexão. Tente de novo.'};
+const errMsg=x=>ERR[x?.code]||('Não deu certo: '+(x?.message||'tente de novo'));
+function after(then){
+  user=fb.auth().currentUser;authUI();
+  if(isMestre()){then&&then();return}
+  $('lock').hidden=false;
+  $('lock').textContent=user&&!user.emailVerified?'Confirme seu e-mail pelo link que enviamos para '+user.email+' e depois entre de novo.':lockMsg();
+}
+function login(then){
+  const f=document.createElement('form');f.className='lg';f.noValidate=true;
+  f.innerHTML=`<button class="btn" type="button" data-g style="width:100%">Entrar com Google</button>
+  <p class="hint" style="text-align:center;margin:12px 0">ou com e-mail e senha</p>
+  <label>E-mail<input id="lg-email" type="email" autocomplete="email" required></label>
+  <label style="margin-top:8px">Senha<input id="lg-pass" type="password" autocomplete="current-password" minlength="6" required></label>
+  <p class="hint" id="lg-msg" role="status" style="min-height:1.4em"></p>
+  <div class="row" style="justify-content:space-between"><button class="btn" type="button" data-reset>Esqueci a senha</button>
+  <div class="row"><button class="btn" type="button" data-new>Criar conta</button><button class="btn main" type="submit">Entrar</button></div></div>`;
+  const msg=t=>f.querySelector('#lg-msg').textContent=t;
+  const em=()=>f.querySelector('#lg-email').value.trim(),pw=()=>f.querySelector('#lg-pass').value;
+  const done=()=>{$('dlg').close();after(then)};
+  f.querySelector('[data-g]').onclick=async()=>{try{await fb.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());done()}catch(x){if(!/popup-closed|cancelled/.test(x?.code||''))msg(errMsg(x))}};
+  f.onsubmit=async e=>{e.preventDefault();if(!em()||!pw()){msg('Preencha e-mail e senha.');return}msg('Entrando…');
+    try{await fb.auth().signInWithEmailAndPassword(em(),pw());await fb.auth().currentUser.reload();await fb.auth().currentUser.getIdToken(true);done()}catch(x){msg(errMsg(x))}};
+  f.querySelector('[data-new]').onclick=async()=>{if(!em()||!pw()){msg('Preencha e-mail e uma senha (mínimo 6 caracteres).');return}msg('Criando conta…');
+    try{const c=await fb.auth().createUserWithEmailAndPassword(em(),pw());await c.user.sendEmailVerification();msg('');done()}catch(x){msg(errMsg(x))}};
+  f.querySelector('[data-reset]').onclick=async()=>{if(!em()){msg('Digite seu e-mail acima primeiro.');return}
+    try{await fb.auth().sendPasswordResetEmail(em());msg('Enviamos um link para trocar a senha.')}catch(x){msg(errMsg(x))}};
+  ask('Entrar como mestre',f,[['Cancelar']]);
+  setTimeout(()=>f.querySelector('#lg-email').focus(),50);
 }
 $('auth').onclick=async e=>{
   if(e.target.id==='login')login(()=>{plist()});
@@ -528,7 +553,7 @@ function edit(id){
   ed=id;draft={...BLANK,...cards[id]};hist=[];fill();prev();plist();$('mnote').textContent='';
 }
 function newCard(){
-  if(fb&&!isMestre()){if(!user)login(newCard);else{$('lock').hidden=false;$('lock').textContent=lockMsg()}return}
+  if(fb&&!isMestre()){if(!user)login(newCard);else after();return}
   if(timer){clearTimeout(timer);persist()}
   ed=null;hist=[];draft={...BLANK,tema:draft?.tema||'vinho'};
   fill();prev();plist();persist();$('f-nome').focus();$('f-nome').select();

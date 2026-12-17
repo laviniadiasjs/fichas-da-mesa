@@ -14,5 +14,5 @@ window.FICHAS_CONFIG = {
 
   // E-mail(s) do Google de quem pode criar e editar fichas.
   // Tem que ser igual ao que está nas regras do Firestore.
-  mestres: ["laviniaddeoliveira@gmail.com"]
+  mestres: ["laviniaddeoliveira@gmail.com", "alexandredias929@hotmail.com"]
 };
